@@ -169,6 +169,24 @@
   var nav = document.getElementById('nav');
   var toggle = document.getElementById('navToggle');
 
+  // 頁首放不下時只留 TITANSOFT 標誌、收起站名（各語系導覽長度不同，用量的比寫死斷點可靠）
+  var navInner = nav && nav.querySelector('.nav__inner');
+  function fitBrand() {
+    if (!navInner) return;
+    nav.classList.remove('nav--tight');
+    // 不用 scrollWidth：語言選單是絕對定位，會讓它永遠偏大
+    var limit = navInner.getBoundingClientRect().right - parseFloat(getComputedStyle(navInner).paddingRight || 0);
+    var right = 0;
+    for (var i = 0; i < navInner.children.length; i++) {
+      var r = navInner.children[i].getBoundingClientRect();
+      if (r.width && r.right > right) right = r.right;
+    }
+    if (right > limit + 1) nav.classList.add('nav--tight');
+  }
+  fitBrand();
+  window.addEventListener('resize', fitBrand);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBrand);
+
   // Use an IntersectionObserver sentinel instead of a scroll listener
   // (avoids per-frame scroll handlers; see taste-skill motion rules).
   var sentinel = document.createElement('div');
