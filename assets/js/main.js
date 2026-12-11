@@ -171,9 +171,8 @@
 
   // 頁首放不下時只留 TITANSOFT 標誌、收起站名（各語系導覽長度不同，用量的比寫死斷點可靠）
   var navInner = nav && nav.querySelector('.nav__inner');
-  function fitBrand() {
-    if (!navInner) return;
-    nav.classList.remove('nav--tight');
+  // 先收起站名；還是放不下（例如英文等較長的選單）就改用漢堡選單
+  function overflows() {
     // 不用 scrollWidth：語言選單是絕對定位，會讓它永遠偏大
     var limit = navInner.getBoundingClientRect().right - parseFloat(getComputedStyle(navInner).paddingRight || 0);
     var right = 0;
@@ -181,7 +180,18 @@
       var r = navInner.children[i].getBoundingClientRect();
       if (r.width && r.right > right) right = r.right;
     }
-    if (right > limit + 1) nav.classList.add('nav--tight');
+    return right > limit + 1;
+  }
+  function fitBrand() {
+    if (!navInner) return;
+    nav.classList.remove('nav--tight', 'nav--collapse');
+    if (overflows()) nav.classList.add('nav--tight');
+    if (overflows()) {
+      nav.classList.add('nav--collapse');
+      // 收成漢堡選單後空間變多，站名放得下就再顯示回來
+      nav.classList.remove('nav--tight');
+      if (overflows()) nav.classList.add('nav--tight');
+    }
   }
   fitBrand();
   window.addEventListener('resize', fitBrand);

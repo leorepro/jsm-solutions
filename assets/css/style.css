@@ -1050,3 +1050,12 @@ summary.lang__btn { list-style: none; }
 .gj-back:hover{background:#cce0ff;color:#0055cc;text-decoration:none}
 .gj-back svg{width:14px;height:14px;flex:none}
 @media (max-width:640px){.ts-brand .ts-logo,.ts-brand .ts-sep{display:none}.gj-back{height:26px;font-size:12px}}
+
+/* 選單文字較長的語系在 1100px 以上仍放不下時，由 main.js 加上 nav--collapse 改用漢堡選單 */
+.nav--collapse .nav__links, .nav--collapse .nav__cta { display: none; }
+.nav--collapse .nav__toggle { display: flex; }
+.nav--collapse.is-menu-open .nav__links {
+  display: flex; flex-direction: column; position: absolute; top: var(--nav-h); left: 0; right: 0;
+  background: #fff; padding: 12px 20px 20px; gap: 2px; border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.nav--collapse.is-menu-open .nav__links a { padding: .85em .6em; font-size: 1rem; text-align: left; white-space: normal; }
